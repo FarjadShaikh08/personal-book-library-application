@@ -3,7 +3,7 @@
 # NOT FINISHED :(
 #Searching(ROUGH OUTLINE TO GET THE LOGIC AND IDEAS DOWN)
 books = [
-    {"Title": "Mistborn", "Aruthor": "Brandon Sanderson"}, {"Title": "Hunger Games", "Aruthor": "Suzanne Collins"}, {"Title": "Silent Patient", "Aruthor": "Alex Michaelides"}
+  {"Title": "Mistborn", "Author": "Brandon Sanderson", "Genre": "Fantasy", "Reading status": "Completed", "My rating": 5}, {"Title": "Hunger Games", "Author": "Suzanne Collins", "Genre": "Dystopian", "Reading status": "Reading", "My rating": 4}, {"Title": "Silent Patient", "Author": "Alex Michaelides", "Genre": "Psychological Thriller", "Reading status": "To Read", "My rating": "Unrated"}, {"Title": "The Hobbit", "Author": "J.R.R. Tolkien", "Genre": "Fantasy", "Reading status": "To Read", "My rating": "Unrated"}
 ]
 
 
@@ -16,12 +16,12 @@ books = [
 
 
 
-
-def search_function(books, bookPick):
+## Searching Code 
+def search_function(books, bookPick):  
     information = []
     #########################################
     for BOOK in books:
-        if bookPick.lower() in BOOK["Title"].lower() or bookPick.lower() in BOOK["Aruthor"].lower():
+        if bookPick.lower() in BOOK["Title"].lower() or bookPick.lower() in BOOK["Author"].lower():
             information.append(BOOK)
     return information
 #################################################################
@@ -31,6 +31,29 @@ Finaloutput = search_function(books, bookPick)
 
 for BOOK in Finaloutput :
     print("Title:", BOOK["Title"])
-    print("Author:", BOOK["Aruthor"])
+    print("Author:", BOOK["Author"])
 
     #Not to SELF MAKE THE HANDLER FOR WHEN NO BOOK IN LIST &
+
+
+#Filtering Code - Status 
+
+def filtering_funciton(books,Pickfilter):
+    Filterinformation = []
+
+    for FILTER in books:
+        if Pickfilter.lower() == FILTER["Reading status"].lower():
+            Filterinformation.append(FILTER)
+    return Filterinformation
+
+Pickfilter = "Completed"
+
+Filteroutput = filtering_funciton(books,Pickfilter)
+for  FILTER in Filteroutput :
+    print("Status:", FILTER["Reading status"])
+  
+#Filtering Code - Status 
+
+
+
+        
