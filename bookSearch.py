@@ -38,7 +38,7 @@ for BOOK in Finaloutput :
 
 #Filtering Code - Status 
 
-def filtering_funciton(books,Pickfilter):
+def filtering_Status_funciton(books,Pickfilter):
     Filterinformation = []
 
     for FILTER in books:
@@ -48,12 +48,24 @@ def filtering_funciton(books,Pickfilter):
 
 Pickfilter = "Completed"
 
-Filteroutput = filtering_funciton(books,Pickfilter)
+Filteroutput = filtering_Status_funciton(books,Pickfilter)
 for  FILTER in Filteroutput :
     print("Status:", FILTER["Reading status"])
   
 #Filtering Code - Status 
 
+def filtering_rating_funciton(books,Pickfilter):
+    Filterinformation = []
 
+    for FILTER in books:
+        if Pickfilter.lower() == FILTER["Reading status"].lower():
+            Filterinformation.append(FILTER)
+    return Filterinformation
+
+Pickfilter = "Completed"
+
+Filteroutput = filtering_rating_funciton(books,Pickfilter)
+for  FILTER in Filteroutput :
+    print("Status:", FILTER["Reading status"])
 
         
