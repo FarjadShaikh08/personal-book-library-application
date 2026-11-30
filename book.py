@@ -1,7 +1,8 @@
 class Book:
     """ book attributes """
 
-    def __init__(self, title, author, genre=None, year=None, language=None, average_rating=None,
+    def __init__(self, title, author, genre=None, year=None, 
+                 language=None, average_rating=None, 
                  personal_rating=None, status="Want to Read"):
         self.title = title
         self.author = author
