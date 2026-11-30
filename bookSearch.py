@@ -96,17 +96,31 @@ else:
 #Sorting Code 
 
 #This function helps goes through the dictionary and returns the title so that can be used for the function below
-def get_sort(bookSort):
+def get_sort_alpha(bookSort):
     return bookSort["Title"]
 
+def get_sort_rating(bookSort):
+    rating = bookSort["My rating"]
+
+    if rating == "Unrated":
+        return 0
+    else:
+        return rating
 
 def sorting(books,Order):
 
     if Order == "A-Z":
-        sortedBook = sorted(books, key=get_sort)
+        sortedBook = sorted(books, key=get_sort_alpha)
+    elif Order == "Z-A":
+         sortedBook = sorted(books, key=get_sort_alpha, reverse = True)
+    elif Order == "High to Low":
+          sortedBook = sorted(books, key=get_sort_rating,       reverse = True)
+    elif Order == "High to Low":
+              sortedBook = sorted(books, key=get_sort_rating,       )
+    
+
+    
 
 
 
 
-
-AlphaNum = sorted(books, key=ord)
