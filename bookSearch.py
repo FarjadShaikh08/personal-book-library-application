@@ -40,30 +40,47 @@ for BOOK in Finaloutput :
 
 def filtering_Status_funciton(books,Pickfilter):
     Filterinformation = []
+    count = 0   # might use later
 
-    for FILTER in books:
-        if Pickfilter.lower() == FILTER["Reading status"].lower():
+    if Pickfilter.lower() == "all":
+        for FILTER in books:
             Filterinformation.append(FILTER)
+            count = count + 1
+    else:
+        for FILTER in books:
+            if Pickfilter.lower() == FILTER["Reading status"].lower():
+                Filterinformation.append(FILTER)
+            else:
+                pass
     return Filterinformation
 
-Pickfilter = "Completed"
+Pickfilter = "All"   # change to test
 
 Filteroutput = filtering_Status_funciton(books,Pickfilter)
 for  FILTER in Filteroutput :
+    print("Title:", FILTER["Title"])
     print("Status:", FILTER["Reading status"])
   
 #Filtering Code - Rating
 
 def filtering_rating_function(books, ratingFilter):
     Filterinformation = []
+    ratingFilter = str(ratingFilter)
+    ratingFilter = ratingFilter.lower()
 
-    for BOOK in books:
-        # str() lets us compare 5 with "5", and also handles "Unrated"
-        if str(ratingFilter).lower() == str(BOOK["My rating"]).lower():
+    if ratingFilter == "all":
+        for BOOK in books:
             Filterinformation.append(BOOK)
+    else:
+        for BOOK in books:
+            # str() lets us compare 5 with "5", and also handles "Unrated"
+            rating = str(BOOK["My rating"])
+            rating = rating.lower()
+            if ratingFilter == rating:
+                Filterinformation.append(BOOK)
     return Filterinformation
 
-ratingFilter = 5   # placeh holder untill connect with other memembers
+ratingFilter = "All"   # placeh holder untill connect with other memembers
 
 RatingOutput = filtering_rating_function(books, ratingFilter)
 
