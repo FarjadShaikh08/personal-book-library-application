@@ -52,20 +52,24 @@ Filteroutput = filtering_Status_funciton(books,Pickfilter)
 for  FILTER in Filteroutput :
     print("Status:", FILTER["Reading status"])
   
-#Filtering Code - Status 
+#Filtering Code - Rating
 
-def filtering_rating_funciton(books,Pickfilter):
+def filtering_rating_function(books, ratingFilter):
     Filterinformation = []
 
-    for FILTER in books:
-        if Pickfilter.lower() == FILTER["Reading status"].lower():
-            Filterinformation.append(FILTER)
+    for BOOK in books:
+        # str() lets us compare 5 with "5", and also handles "Unrated"
+        if str(ratingFilter).lower() == str(BOOK["My rating"]).lower():
+            Filterinformation.append(BOOK)
     return Filterinformation
 
-Pickfilter = "Completed"
+ratingFilter = 5   # placeh holder untill connect with other memembers
 
-Filteroutput = filtering_rating_funciton(books,Pickfilter)
-for  FILTER in Filteroutput :
-    print("Status:", FILTER["Reading status"])
+RatingOutput = filtering_rating_function(books, ratingFilter)
 
-        
+if len(RatingOutput) == 0:
+    print("There's No books with that rating")
+else:
+    for BOOK in RatingOutput:
+        print("Title:", BOOK["Title"])
+        print("Rating:", BOOK["My rating"])
