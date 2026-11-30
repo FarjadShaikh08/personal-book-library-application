@@ -45,7 +45,7 @@ def filtering_Status_funciton(books,Pickfilter):
     if Pickfilter.lower() == "all":
         for FILTER in books:
             Filterinformation.append(FILTER)
-            count = count + 1
+            
     else:
         for FILTER in books:
             if Pickfilter.lower() == FILTER["Reading status"].lower():
@@ -90,3 +90,14 @@ else:
     for BOOK in RatingOutput:
         print("Title:", BOOK["Title"])
         print("Rating:", BOOK["My rating"])
+
+
+
+#Filtering Code - Status 
+
+def sorting(books,Order):
+
+    if Order == "A-Z"
+    sortedBook = sorted(books)
+
+AlphaNum = sorted(books, key=ord)
