@@ -1,6 +1,7 @@
 import tkinter as tk
 
 from library_gui import LibraryWindow
+from open_library import search_books
 
 
 class DemoLibrary:
@@ -13,7 +14,7 @@ class DemoLibrary:
         return []
 
     def search_catalog(self, query):
-        return []
+        return search_books(query)
 
     def add_book(self, book_id, status, rating):
         pass
