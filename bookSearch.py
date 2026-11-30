@@ -115,10 +115,12 @@ def sorting(books,Order):
          sortedBook = sorted(books, key=get_sort_alpha, reverse = True)
     elif Order == "High to Low":
           sortedBook = sorted(books, key=get_sort_rating,       reverse = True)
-    elif Order == "High to Low":
+    elif Order == "Low to High":
               sortedBook = sorted(books, key=get_sort_rating,       )
+    else:
+        sortedBook = books
     
-
+    return sortedBook
     
 
 
