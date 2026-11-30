@@ -93,11 +93,20 @@ else:
 
 
 
-#Filtering Code - Status 
+#Sorting Code 
+
+#This function helps goes through the dictionary and returns the title so that can be used for the function below
+def get_sort(bookSort):
+    return bookSort["Title"]
+
 
 def sorting(books,Order):
 
-    if Order == "A-Z"
-    sortedBook = sorted(books)
+    if Order == "A-Z":
+        sortedBook = sorted(books, key=get_sort)
+
+
+
+
 
 AlphaNum = sorted(books, key=ord)
