@@ -16,6 +16,14 @@ class DataManage:
         con.execute("PRAGMA foreign_keys = ON")
         return con
 
+    def valid_book(self, book):
+        # check valid book title
+        if not book.title.strip():
+            raise ValueError("Book title cannot be empty.")
+        # check valid book author
+        if not book.author_id.strip():
+            raise ValueError("Book author cannot be empty.")
+    
     def create_table(self):
         # create table
         con = self.connect()
