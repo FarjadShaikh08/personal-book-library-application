@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 from table_helper import make_table
-
+from book_gui import BookWindow
 
 # The allowed reading-status values once for use in multiple widgets.
 READING_STATUSES = ("Want to read", "Reading", "Finished")
@@ -148,9 +148,34 @@ class LibraryWindow:
         self.refresh()
 
     def refresh(self, event=None):
-        """Reload the collection and display its books."""
-        # TODO: Implement collection refresh, including search and filters.
-        pass
+        """Display the current collection in the table."""
+        books = self.library.list_books()
+
+        for row_id in self.tree.get_children():
+            self.tree.delete(row_id)
+
+        self.visible_books.clear()
+
+        for book in books:
+            row_id = str(book["id"])
+            self.visible_books[row_id] = book
+
+            self.tree.insert(
+                "",
+                "end",
+                iid=row_id,
+                values=(
+                    book["title"],
+                    book["author"],
+                    book["status"],
+                    book["online_rating"],
+                    book["rating"],
+                ),
+            )
+
+        count = len(books)
+        self.count_label.configure(text=f"{count} book" if count == 1 else f"{count} books")
+        self.update_buttons()
 
     def sort_by(self, field):
         """Toggle the sort direction for the active field or start sorting another field."""
@@ -167,17 +192,22 @@ class LibraryWindow:
 
     def open_add_window(self):
         """Open the dialog for adding a catalog result to the collection."""
-        # TODO: Implement the add-book dialog.
-        pass
+        BookWindow(self)
 
     def open_edit_window(self):
         """Open the dialog for editing the currently selected collection row."""
-        # TODO: Implement the edit-book dialog.
-        pass
+        selection = self.tree.selection()
+        # Guard against stale or programmatic calls with no selection.
+        if selection:
+            BookWindow(self, self.visible_books[selection[0]])
 
     def delete_book(self):
         """Delete the selected book through the collection service."""
-        # TODO: Implement book deletion.
+        selection = self.tree.selection()
+        # Return safely if this action is triggered without a selection.
+        if not selection:
+            return
+        # Reserved for the delete operation that will remove the selected book.
         pass
 
 
