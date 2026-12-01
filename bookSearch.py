@@ -1,13 +1,18 @@
 ## Nayal's Section
 
-## Searching Code 
+
 
 
 #books = [{"title": "Test", "author": "Me", "status": "Reading", "rating": 5}]
 
+
+## Searching Code 
+
 # goes through every book and keeps the ones where the search text is in the title or the author
 # returns a new list with only the matching books
-def search_function(books, bookPick):  
+
+
+def search_function(books, bookPick):   ## https://www.youtube.com/watch?v=W8KRzm-HUcc
     information = []
     #########################################
     # lower() on both sides so capital letters dont change the result
@@ -55,6 +60,7 @@ def filtering_rating_function(books, ratingFilter):
     return Filterinformation
 
 #Sorting Code 
+## https://www.youtube.com/watch?v=D3JvDWO-BY4
 
 # each column has its own small function that returns the value sorted() should use for that column
 # sorted() calls these once for every book
@@ -142,4 +148,3 @@ def sorting(books, field, descending):
     return sortedBook
 
 
-Sour
