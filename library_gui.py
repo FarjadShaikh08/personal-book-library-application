@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from table_helper import make_table
 from book_gui import BookWindow
+from bookSearch import search_function, filtering_Status_funciton, filtering_rating_function, sorting
 
 # The allowed reading-status values once for use in multiple widgets.
 READING_STATUSES = ("Want to read", "Reading", "Finished")

@@ -11,7 +11,9 @@ class DemoLibrary:
         pass
 
     def list_books(self):
-        return []
+        return [ # TEST LIBRARY
+            {"id": 1, "title": "Mistborn", "author": "Brandon Sanderson", "status": "Finished", "online_rating": 4.5, "rating": 5}, {"id": 2, "title": "Hunger Games", "author": "Suzanne Collins", "status": "Reading", "online_rating": 4.3, "rating": 4},  {"id": 3, "title": "Silent Patient", "author": "Alex Michaelides", "status": "Want to read", "online_rating": 4.1, "rating": "Unrated"}, {"id": 4, "title": "The Hobbit", "author": "J.R.R. Tolkien", "status": "Want to read", "online_rating": 4.6, "rating": "Unrated"},
+        ]
 
     def search_catalog(self, query):
         return search_books(query)

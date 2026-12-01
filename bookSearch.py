@@ -87,21 +87,31 @@ def sorting(books, field, descending):
             sortedBook = sorted(books, key=get_sort_alpha, reverse=True)
         else:
             sortedBook = sorted(books, key=get_sort_alpha)
+
+#################################################################
     elif field == "author":
         if descending == True:
             sortedBook = sorted(books, key=author_key, reverse=True)
         else:
             sortedBook = sorted(books, key=author_key)
+
+################################################################# 
     elif field == "status":
         if descending == True:
             sortedBook = sorted(books, key=statusSort, reverse=True)
         else:
             sortedBook = sorted(books, key=statusSort)
+
+
+#################################################################
+
     elif field == "online_rating":
         if descending == True:
             sortedBook = sorted(books, key=online_rating_num, reverse=True)
         else:
             sortedBook = sorted(books, key=online_rating_num)
+
+#################################################################
     elif field == "rating":
         if descending == True:
             sortedBook = sorted(books, key=SortRating, reverse=True)
