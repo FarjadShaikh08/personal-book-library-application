@@ -182,7 +182,7 @@ class DataManage:
             con.close()
 
     def update_book(self, book_id, book):
-        # update info
+        # update book info
         con = self.connect()
         cur = con.cursor()
 
@@ -218,3 +218,20 @@ class DataManage:
 
         finally:
             con.close()
+
+    def delete_book(self, book_id):
+        # delete book
+        con = self.connect()
+        cur = con.cursor()
+
+        try:
+            cur.execute("""
+                DELETE FROM book WHERE book_id = ?
+            """, (book_id,))
+
+            con.commit()
+
+            return cur.rowcount
+        finally:
+            con.close()
+    
