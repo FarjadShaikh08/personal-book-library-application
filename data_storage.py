@@ -67,8 +67,8 @@ class DataManage:
         try:
             name = name.strip()
 
-            # if not name:
-            #    raise ValueError("Author name cannot be empty.")
+            if not name:
+               raise ValueError("Author name cannot be empty.")
 
             # check if author exist
             cur.execute(
@@ -100,6 +100,8 @@ class DataManage:
         con = self.connect()
         cur = con.cursor()
 
+        self.valid_book(book)
+        
         author_id = self.add_author(book.author)
 
         try:
@@ -193,6 +195,8 @@ class DataManage:
         # update book info
         con = self.connect()
         cur = con.cursor()
+
+        self.valid_book(book)
 
         author_id = self.add_author(book.author)
 
