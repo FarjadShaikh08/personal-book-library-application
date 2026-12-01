@@ -30,30 +30,24 @@ def filtering_Status_funciton(books,Pickfilter):
   
 #Filtering Code - Rating
 
-def filtering_rating_function(books, ratingFilter):
+def filtering_Status_funciton(books,Pickfilter):
     Filterinformation = []
-    ratingFilter = ratingFilter.lower()
 
-    if ratingFilter == "all ratings":
-        for BOOK in books:
-            Filterinformation.append(BOOK)
-
-    elif ratingFilter == "unrated":
-        for BOOK in books:
-            if BOOK["rating"] == "Unrated":
-                Filterinformation.append(BOOK)
-
+    if Pickfilter.lower() == "all statuses":
+        for FILTER in books:
+            Filterinformation.append(FILTER)
+            
     else:
-        ratingNumber = int(ratingFilter)
-        for BOOK in books:
-            if BOOK["rating"] != "Unrated":
-                if int(BOOK["rating"]) == ratingNumber:
-                    Filterinformation.append(BOOK)
+        for FILTER in books:
+            if Pickfilter.lower() == FILTER["status"].lower():
+                Filterinformation.append(FILTER)
     return Filterinformation
 
 #Sorting Code 
 
 def get_sort_alpha(bookSort):
+
+
     return bookSort["title"].lower()
 
 def author_key(bookSort):
