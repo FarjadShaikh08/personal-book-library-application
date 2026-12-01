@@ -7,8 +7,8 @@ class Book:
         self.title = title
         self.author = author
         self.genre = genre
-        self.year = year
-        self.language = language
+        # self.year = year
+        # self.language = language
         self.average_rating = average_rating
         self.personal_rating = personal_rating
         self.status = status
