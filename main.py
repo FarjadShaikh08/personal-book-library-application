@@ -2,13 +2,16 @@ import tkinter as tk
 
 from library_gui import LibraryWindow
 from open_library import search_books
+from data_storage import DataManage
+from book import Book
 
 
-class DemoLibrary:
+class Library:
     """GUI-only placeholder for the library service."""
 
     def __init__(self):
-        pass
+        self.db = DataManage()
+        self.db.create_table()
 
     def list_books(self):
         return [ # TEST LIBRARY
@@ -25,13 +28,13 @@ class DemoLibrary:
         pass
 
     def delete_book(self, book_id):
-        pass
+        self.db.delete_book(book_id)
 
 
 def main():
     root = tk.Tk()
 
-    library = DemoLibrary()
+    library = Library()
     LibraryWindow(root, library)
 
     root.mainloop()
