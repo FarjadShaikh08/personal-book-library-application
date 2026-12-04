@@ -140,6 +140,3 @@ def sorting(books, field, descending):
         sortedBook = books
     
     return sortedBook
-
-
-Sour
