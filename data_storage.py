@@ -1,4 +1,5 @@
 import sqlite3
+import datetime
 from book import Book
 
 
@@ -16,14 +17,6 @@ class DataManage:
         con.execute("PRAGMA foreign_keys = ON")
         return con
 
-    def valid_book(self, book):
-        # check valid book title
-        if not book.title.strip():
-            raise ValueError("Book title cannot be empty.")
-        # check valid book author
-        if not book.author_id.strip():
-            raise ValueError("Book author cannot be empty.")
-    
     def create_table(self):
         # create table
         con = self.connect()
@@ -33,22 +26,22 @@ class DataManage:
             # create author table
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS author(
-                    author_id INTEGER PRIMARY KEY, 
+                    author_id INTEGER PRIMARY KEY,
                     name TEXT NOT NULL
                 )
             """)
             # create book table with author_id
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS book(
-                    book_id INTEGER PRIMARY KEY, 
-                    title TEXT NOT NULL, 
-                    author_id INTEGER NOT NULL, 
-                    genre TEXT, year INTEGER, 
-                    language TEXT, 
-                    average_rating REAL, 
-                    personal_rating REAL, 
-                    status TEXT DEFAULT 'Want to Read',
-            
+                    book_id INTEGER PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    author_id INTEGER NOT NULL,
+                    genre TEXT, year INTEGER,
+                    language TEXT,
+                    average_rating REAL,
+                    personal_rating REAL,
+                    status TEXT DEFAULT 'Want to read',
+
                     FOREIGN KEY (author_id) REFERENCES author(author_id)
                 )
             """)
@@ -57,6 +50,62 @@ class DataManage:
             con.commit()
         finally:
             # close connection
+            con.close()
+
+    def valid_book(self, book):
+        # check valid book title
+        book.title = book.title.strip()
+        if not book.title:
+            raise ValueError("Book title cannot be empty.")
+        # check valid book author
+        book.author = book.author.strip()
+        if not book.author:
+            raise ValueError("Book author cannot be empty.")
+
+        # valid personal rating
+        if book.personal_rating != None:
+            if not isinstance(book.personal_rating, (int, float)):
+                raise ValueError("Rating must be a number.")
+            if not 1 <= book.personal_rating <= 5:
+                raise ValueError("Rating must be between 1 and 5.")
+
+        # valid average rating
+        if book.average_rating is not None:
+            if not isinstance(book.average_rating, (int, float)):
+                raise ValueError("Rating must be a number.")
+            if not 0 <= book.average_rating <= 5:
+                raise ValueError("Rating must be between 1 and 5.")
+
+        # valid publication year
+        if book.year is not None:
+            if type(book.year) != int:
+                raise ValueError("Year must be an integer.")
+            if not 0 < book.year <= datetime.date.today().year:
+                raise ValueError("Invalid year.")
+
+        # valid status
+        valid_status = ["Want to read", "Reading", "Finished"]
+        if book.status not in valid_status:
+            raise ValueError("Invalid status.")
+
+    def book_exist(self, title, author_id):
+        # check if book already exist
+        con = self.connect()
+        cur = con.cursor()
+
+        try:
+            cur.execute("""
+                SELECT book_id
+                FROM book
+                WHERE title=? COLLATE NOCASE
+                AND author_id=?
+            """, (title, author_id))
+
+            result = cur.fetchone()
+
+            return result != None
+
+        finally:
             con.close()
 
     def add_author(self, name):
@@ -68,7 +117,7 @@ class DataManage:
             name = name.strip()
 
             if not name:
-               raise ValueError("Author name cannot be empty.")
+                raise ValueError("Book author cannot be empty.")
 
             # check if author exist
             cur.execute(
@@ -100,23 +149,29 @@ class DataManage:
         con = self.connect()
         cur = con.cursor()
 
+        # check for valid book entry
         self.valid_book(book)
-        
+
+        # connect with author list
         author_id = self.add_author(book.author)
+
+        # check if book already exist in the library
+        if self.book_exist(book.title, author_id):
+            raise ValueError("This book already exist in library.")
 
         try:
 
             cur.execute("""
                 INSERT INTO book (
-                    title, 
-                    author_id, 
-                    genre, 
-                    year, 
-                    language, 
-                    average_rating, 
-                    personal_rating, 
+                    title,
+                    author_id,
+                    genre,
+                    year,
+                    language,
+                    average_rating,
+                    personal_rating,
                     status
-                ) 
+                )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 book.title,
@@ -145,9 +200,9 @@ class DataManage:
         try:
             # select book
             cur.execute("""
-                SELECT 
+                SELECT
                     book.book_id,
-                    book.title, 
+                    book.title,
                     author.name,
                     book.genre,
                     book.year,
@@ -155,8 +210,8 @@ class DataManage:
                     book.average_rating,
                     book.personal_rating,
                     book.status
-                FROM book 
-                JOIN author 
+                FROM book
+                JOIN author
                 ON book.author_id = author.author_id
             """)
 
@@ -171,9 +226,9 @@ class DataManage:
 
         try:
             cur.execute("""
-                SELECT 
+                SELECT
                     book.book_id,
-                    book.title, 
+                    book.title,
                     author.name,
                     book.genre,
                     book.year,
@@ -181,8 +236,8 @@ class DataManage:
                     book.average_rating,
                     book.personal_rating,
                     book.status
-                FROM book 
-                JOIN author 
+                FROM book
+                JOIN author
                 ON book.author_id = author.author_id
                 WHERE book_id=?
             """, (book_id,))
@@ -192,7 +247,7 @@ class DataManage:
             con.close()
 
     def update_book(self, book_id, book):
-        # update book info
+        # update info
         con = self.connect()
         cur = con.cursor()
 
@@ -232,7 +287,7 @@ class DataManage:
             con.close()
 
     def delete_book(self, book_id):
-        # delete book
+        # delete info
         con = self.connect()
         cur = con.cursor()
 
@@ -246,4 +301,7 @@ class DataManage:
             return cur.rowcount
         finally:
             con.close()
-    
+
+
+if __name__ == "__main__":
+    pass
