@@ -25,6 +25,8 @@ class Library:
             author = row[2]
             online_rating = row[6]
             rating = row[7]
+            if isinstance(rating, float):
+                rating = int(rating)
             status = row[8]
 
             books.append({
