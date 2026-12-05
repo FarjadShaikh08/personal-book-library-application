@@ -25,7 +25,7 @@ class Library:
             author = row[2]
             online_rating = row[6]
             rating = row[7]
-            # change number from float to integer
+            # change rating from float to integer
             if isinstance(rating, float):
                 rating = int(rating)
             status = row[8]
