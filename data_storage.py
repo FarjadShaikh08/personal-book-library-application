@@ -1,6 +1,5 @@
 import sqlite3
 import datetime
-from book import Book
 
 
 class DataManage:
@@ -11,7 +10,7 @@ class DataManage:
         self.db_name = db_name
 
     def connect(self):
-        # connect database
+        # connect database file
         con = sqlite3.connect(self.db_name)
         # enable foreign key enforcement
         con.execute("PRAGMA foreign_keys = ON")
@@ -75,6 +74,8 @@ class DataManage:
                 raise ValueError("Rating must be a number.")
             if not 0 <= book.average_rating <= 5:
                 raise ValueError("Rating must be between 1 and 5.")
+
+            book.average_rating = round(book.average_rating, 2)
 
         # valid publication year
         if book.year is not None:
