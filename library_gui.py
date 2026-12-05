@@ -225,7 +225,7 @@ class LibraryWindow:
         if not selection:
             return
         # Reserved for the delete operation that will remove the selected book.
-        book = self.visible_book[selection[0]]
+        book = self.visible_books[selection[0]]
         self.library.delete_book(book["id"])
         self.refresh()
 
