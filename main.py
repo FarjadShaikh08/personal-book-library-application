@@ -10,10 +10,12 @@ class Library:
     """GUI-only placeholder for the library service."""
 
     def __init__(self):
+        # create data file
         self.db = DataManage()
         self.db.create_table()
 
     def list_books(self):
+        # show full book list
         books = []
 
         for row in self.db.get_books():
@@ -39,6 +41,7 @@ class Library:
         return search_books(query)
 
     def add_book(self, catalog_book, status, rating):
+        # add new book to list
         online_rating = catalog_book.get("online_rating")
         book = Book(
             title=catalog_book["title"],
@@ -47,9 +50,16 @@ class Library:
             personal_rating=rating,
             status=status,
         )
-        self.db.add_book(book)
+        
+        try:
+            self.db.add_book(book)
+        except ValueError as error:
+            # show error message when book added exists
+            messagebox.showerror(
+                error, "This book already exists in library.")
 
     def update_book(self, book_id, status, rating):
+        # update information for existing book
         row = self.db.get_book(book_id)
 
         book = Book(
@@ -63,6 +73,7 @@ class Library:
         self.db.update_book(book_id, book)
 
     def delete_book(self, book_id):
+        # delete book for list
         self.db.delete_book(book_id)
 
 
