@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 from table_helper import make_table
+from open_library import SearchError
 from bookSearch import search_function, filtering_Status_funciton, filtering_rating_function, sorting
 
 # The reading-status values for use in multiple widgets.
@@ -132,7 +133,12 @@ class BookWindow(tk.Toplevel):
             return
 
         # Ask the library service for catalog records and display their titles/authors.
-        books = self.app.library.search_catalog(query)
+        try:
+            books = self.app.library.search_catalog(query)
+        except SearchError as error:
+            # Tell the user why nothing showed up (e.g. the search was too broad).
+            self.search_message.configure(text=str(error))
+            return
         for index, book in enumerate(books):
             row_id = str(index)
             self.catalog_books[row_id] = book
