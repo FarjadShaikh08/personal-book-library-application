@@ -149,8 +149,19 @@ class LibraryWindow:
         self.refresh()
 
     def refresh(self, event=None):
-        """Display the current collection in the table."""
-        books = self.library.list_books()
+        """Display books matching the active search, filters, and sort."""
+        # Give books with no rating the same filter value as unrated books without mutating library data.
+        books = [
+            dict(book, rating="Unrated")
+            if book.get("rating") is None
+            else book
+            for book in self.library.list_books()
+        ]
+        # Apply the active view controls before rebuilding the table.
+        books = search_function(books, self.search_entry.get().strip())
+        books = filtering_Status_funciton(books, self.status_filter.get())
+        books = filtering_rating_function(books, self.rating_filter.get())
+        books = sorting(books, self.sort_field, self.sort_descending)
 
         for row_id in self.tree.get_children():
             self.tree.delete(row_id)
@@ -180,8 +191,13 @@ class LibraryWindow:
 
     def sort_by(self, field):
         """Toggle the sort direction for the active field or start sorting another field."""
-        # TODO: Implement column sorting.
-        pass
+        # A selected column starts as ascending; clicking it again reverses direction.
+        if field == self.sort_field:
+            self.sort_descending = not self.sort_descending
+        else:
+            self.sort_field = field
+            self.sort_descending = False
+        self.refresh()
 
     def update_buttons(self, event=None):
         """Enable row-dependent actions only while a table row is selected."""
@@ -209,6 +225,8 @@ class LibraryWindow:
         if not selection:
             return
         # Reserved for the delete operation that will remove the selected book.
-        pass
+        book = self.visible_books[selection[0]]
+        self.library.delete_book(book["id"])
+        self.refresh()
 
 

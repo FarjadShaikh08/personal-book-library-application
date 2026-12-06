@@ -175,7 +175,7 @@ class BookWindow(tk.Toplevel):
                 return
 
             # Add the selected catalog record with the user's personal details.
-            self.app.library.add_book(catalog_book["id"], status, rating)
+            self.app.library.add_book(catalog_book, status, rating)
         else:
             # Update only the selected book's personal details.
             self.app.library.update_book(self.book["id"], status, rating)
