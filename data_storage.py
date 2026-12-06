@@ -37,8 +37,8 @@ class DataManage:
                     author_id INTEGER NOT NULL,
                     genre TEXT, year INTEGER,
                     language TEXT,
-                    average_rating REAL,
-                    personal_rating REAL,
+                    average_rating FLOAT,
+                    personal_rating INTEGER,
                     status TEXT DEFAULT 'Want to read',
 
                     FOREIGN KEY (author_id) REFERENCES author(author_id)
