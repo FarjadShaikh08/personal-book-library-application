@@ -114,6 +114,16 @@ class BookWindow(tk.Toplevel):
         table_frame.pack(fill="both", expand=True)
         # Keep the full catalog records so the selected row keeps its ID.
         self.catalog_books = {}
+        self.catalog_results = []
+        # Start catalog results in title order, matching the main collection table.
+        self.sort_field = "title"
+        self.sort_descending = False
+        # Make the title and author headings sort the catalog results.
+        for field, heading, width in columns:
+            self.results.heading(
+                field,
+                command=lambda selected_field=field: self.sort_by(selected_field),
+            )
 
         # Tell the user next steps after catalog results appear.
         self.search_message = ttk.Label(parent, text="Select a result to add it.")
@@ -124,6 +134,7 @@ class BookWindow(tk.Toplevel):
         # Clear old result rows before starting a new catalog search.
         self.results.delete(*self.results.get_children())
         self.catalog_books.clear()
+        self.catalog_results = []
         # Require a new selection before the save action can run.
         self.save_button.configure(state="disabled")
 
@@ -139,12 +150,8 @@ class BookWindow(tk.Toplevel):
             # Tell the user why nothing showed up (e.g. the search was too broad).
             self.search_message.configure(text=str(error))
             return
-        for index, book in enumerate(books):
-            row_id = str(index)
-            self.catalog_books[row_id] = book
-            self.results.insert(
-                "", "end", iid=row_id, values=(book["title"], book["author"])
-            )
+        self.catalog_results = books
+        self.display_catalog_results()
 
         count = len(books)
         self.search_message.configure(
@@ -152,6 +159,39 @@ class BookWindow(tk.Toplevel):
             if count == 0
             else f"{count} result{'s' if count != 1 else ''}. Select one to add it."
         )
+
+    def display_catalog_results(self):
+        """Display catalog results in the current title or author sort order."""
+        # Preserve the selected catalog record while rebuilding the sorted rows.
+        selection = self.results.selection()
+        selected_book = self.catalog_books.get(selection[0]) if selection else None
+        books = sorting(self.catalog_results, self.sort_field, self.sort_descending)
+
+        self.results.delete(*self.results.get_children())
+        self.catalog_books.clear()
+        for index, book in enumerate(books):
+            row_id = str(index)
+            self.catalog_books[row_id] = book
+            self.results.insert(
+                "", "end", iid=row_id, values=(book["title"], book["author"])
+            )
+
+            # Keep the selected book selected even though sorting changes row IDs.
+            if book is selected_book:
+                self.results.selection_set(row_id)
+                self.results.focus(row_id)
+
+        self.result_selected()
+
+    def sort_by(self, field):
+        """Toggle the sort direction for the active title or author column."""
+        # Match the collection table: new columns start ascending, repeat clicks reverse.
+        if field == self.sort_field:
+            self.sort_descending = not self.sort_descending
+        else:
+            self.sort_field = field
+            self.sort_descending = False
+        self.display_catalog_results()
 
     def result_selected(self, event=None):
         """Enable saving when the catalog table contains a selected row."""
@@ -173,7 +213,6 @@ class BookWindow(tk.Toplevel):
             return
         rating = None if rating_text == "Unrated" else int(rating_text)
 
-        # TODO: Implement persistence behind these
         # library service methods; this GUI passes the selected book details.
         if self.book is None:
             selection = self.results.selection()
