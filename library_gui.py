@@ -8,6 +8,82 @@ from bookSearch import search_function, filtering_Status_funciton, filtering_rat
 READING_STATUSES = ("Want to read", "Reading", "Finished")
 # The allowed personal-rating values, including the unrated option.
 PERSONAL_RATINGS = ("Unrated", "1", "2", "3", "4", "5")
+# Shared palette values keep every window aligned with the requested theme.
+BACKGROUND = "#F7F4EC"
+PRIMARY = "#245443"
+TEXT = "#252A27"
+
+
+def configure_theme(root):
+    """Apply the universal Cream Background, Green Buttons, and Georgia text theme."""
+    style = ttk.Style(root)
+    # Use a theme whose element colors can be customized.
+    style.theme_use("clam")
+    # Set Georgia and the base palette for widgets without a specialized style.
+    style.configure(".", background=BACKGROUND, foreground=TEXT, font=("Georgia", 10))
+    # Keep container surfaces and labels on the cream background.
+    style.configure("TFrame", background=BACKGROUND)
+    style.configure("TLabel", background=BACKGROUND, foreground=TEXT)
+    # Give every button the forest-green background and light text.
+    style.configure(
+        "TButton",
+        background=PRIMARY,
+        foreground=BACKGROUND,
+        padding=(10, 5),
+        borderwidth=0,
+    )
+    # Keep the same green background during hover and while a button is disabled.
+    style.map(
+        "TButton",
+        background=[("active", PRIMARY), ("disabled", PRIMARY)],
+        foreground=[("disabled", BACKGROUND)],
+    )
+    # Use white input fields while keeping charcoal text.
+    style.configure(
+        "TEntry",
+        fieldbackground="#FFFFFF",
+        foreground=TEXT,
+        insertcolor=TEXT,
+        padding=5,
+    )
+    # keep white field color for read-only dropdowns as well.
+    style.configure(
+        "TCombobox",
+        fieldbackground="#FFFFFF",
+        background=BACKGROUND,
+        foreground=TEXT,
+        arrowcolor=PRIMARY,
+        padding=4,
+    )
+    style.map(
+        "TCombobox",
+        fieldbackground=[("readonly", "#FFFFFF")],
+        foreground=[("readonly", TEXT)],
+    )
+    # Make table rows readable and show selection using the primary color.
+    style.configure(
+        "Treeview",
+        background="#FFFFFF",
+        fieldbackground="#FFFFFF",
+        foreground=TEXT,
+        rowheight=27,
+        font=("Georgia", 10),
+    )
+    style.map(
+        "Treeview",
+        background=[("selected", PRIMARY)],
+        foreground=[("selected", BACKGROUND)],
+    )
+    # Match table headings to the cream surface and bold their labels.
+    style.configure(
+        "Treeview.Heading",
+        background=BACKGROUND,
+        foreground=TEXT,
+        font=("Georgia", 10, "bold"),
+        padding=6,
+    )
+    # Lighten the heading background when the pointer hovers over it.
+    style.map("Treeview.Heading", background=[("active", "#E9E4D8")])
 
 
 class LibraryWindow:
@@ -34,6 +110,10 @@ class LibraryWindow:
 
         # Configure the main window title and size constraints.
         root.title("Personal Book Library")
+        # Set the shared widget styles before constructing themed controls.
+        configure_theme(root)
+        # Match the native window surface to the themed ttk containers.
+        root.configure(background=BACKGROUND)
         root.geometry("860x500")
         root.minsize(640, 350)
 
@@ -43,11 +123,11 @@ class LibraryWindow:
         body.columnconfigure(0, weight=1)
         body.rowconfigure(2, weight=1)
 
-        # Display the collection heading at the top of the window.
+        # Display the collection heading in a larger Georgia font.
         ttk.Label(
             body,
             text="Personal Book Library",
-            font=("Lexend", 18, "bold"),
+            font=("Georgia", 18, "bold"),
         ).grid(row=0, column=0, sticky="w", pady=(0, 12))
 
         # Create the search and filter controls in a dedicated row.
@@ -96,8 +176,10 @@ class LibraryWindow:
         # Refresh automatically after a selection changes.
         self.rating_filter.bind("<<ComboboxSelected>>", self.refresh)
 
-        # Provide a search button in addition to Enter-key search.
-        ttk.Button(filters, text="Search", command=self.refresh).grid(
+        # Provide a forest-green search action alongside Enter-key search.
+        ttk.Button(
+            filters, text="Search", command=self.refresh, style="Primary.TButton"
+        ).grid(
             row=1, column=3
         )
 
@@ -119,10 +201,13 @@ class LibraryWindow:
         actions = ttk.Frame(body)
         actions.grid(row=3, column=0, sticky="ew", pady=(12, 6))
 
-        # Create a button to open the add dialog.
-        ttk.Button(actions, text="Add", command=self.open_add_window).pack(
-            side="left"
-        )
+        # Use the forest-green primary style for the main add action.
+        ttk.Button(
+            actions,
+            text="Add",
+            command=self.open_add_window,
+            style="Primary.TButton",
+        ).pack(side="left")
 
         # Edit should require one selected row.
         self.edit_button = ttk.Button(
