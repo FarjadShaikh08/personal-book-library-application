@@ -6,21 +6,33 @@
 #books = [{"title": "Test", "author": "Me", "status": "Reading", "rating": 5}]
 
 
+
+
+
 ## Searching Code 
 
 # goes through every book and keeps the ones where the search text is in the title or the author
 # returns a new list with only the matching books
 
+## https://www.youtube.com/watch?v=W8KRzm-HUcc
+# https://www.w3schools.com/python/ref_string_lower.asp
+# https://www.w3schools.com/python/ref_list_append.asp
 
-def search_function(books, bookPick):   ## https://www.youtube.com/watch?v=W8KRzm-HUcc
+
+
+def search_function(books, bookPick): 
     information = []
-    #########################################
     # lower() on both sides so capital letters dont change the result
     for BOOK in books:
         if bookPick.lower() in BOOK["title"].lower() or bookPick.lower() in BOOK["author"].lower():
             information.append(BOOK)
     return information
 #################################################################
+
+
+
+
+
 
 #Filtering Code - Status 
 
@@ -59,13 +71,23 @@ def filtering_rating_function(books, ratingFilter):
                 Filterinformation.append(BOOK)
     return Filterinformation
 
+
+
+
+#################################################################
+
+
+
+
 #Sorting Code 
 ## https://www.youtube.com/watch?v=D3JvDWO-BY4
+## https://realpython.com/videos/sorting/
 
 # each column has its own small function that returns the value sorted() should use for that column
 # sorted() calls these once for every book
 
 # returns the title in lowercase so capital letters dont change the oder
+# https://www.youtube.com/watch?v=daefaLgNkw0
 def get_sort_alpha(bookSort):
 
 
@@ -94,7 +116,7 @@ def SortRating(bookSort):
         return float(rating)
 
 # returns the online rating as a number
-# "Unrated", an empty string and None all count as 0 so float() doesnt crash on them
+# "Unrated" is  an empty string and None all count as 0 so float() doesnt crash on them
 def online_rating_num(bookSort):
     rating = bookSort["online_rating"]
     if rating == "Unrated":
@@ -106,8 +128,11 @@ def online_rating_num(bookSort):
 
     return float(rating)
 
+
+
+#https://docs.python.org/3/howto/sorting.html used for keys 
 # field is the column that was clicked and descending is True for high to low or Z to A
-# each column picks its key function above, then sorts forwards or backwards
+# each column picks its key function above adn from that it sorts forwards or backwards
 def sorting(books, field, descending):
     if field == "title":
         if descending == True:
@@ -147,4 +172,4 @@ def sorting(books, field, descending):
     
     return sortedBook
 
-
+# G
