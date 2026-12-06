@@ -31,7 +31,7 @@ def filtering_Status_funciton(books,Pickfilter):
 
     if Pickfilter.lower() == "all statuses": # if the dropdown says all statuses, skip the checking and keep everything
         for FILTER in books:
-            Filterinformation.append(FILTER) HI
+            Filterinformation.append(FILTER) 
             
     else:
         for FILTER in books:
