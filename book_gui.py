@@ -12,7 +12,7 @@ class BookWindow(tk.Toplevel):
     """Add a catalog result or edit a saved book's personal details."""
 
     def __init__(self, app, book=None):
-        # Attach this dialog to the main-library window and keepw app context.
+        # Attach this dialog to the main-library window and keep app context.
         super().__init__(app.root)
         self.app = app
         # Store an existing book for edit mode or None for add mode.
@@ -20,6 +20,8 @@ class BookWindow(tk.Toplevel):
 
         # Choose the title and make the dialog modal until it is closed.
         self.title("Edit Book" if book else "Add Book")
+        # Match the dialog's native surface to the cream ttk theme.
+        self.configure(background="#F7F4EC")
         self.grab_set()
         # Allow Escape to close the dialog consistently.
         self.bind("<Escape>", lambda event: self.destroy())
@@ -33,8 +35,9 @@ class BookWindow(tk.Toplevel):
             self.build_catalog_search(body)
         else:
             # The saved catalog data provides the title and author.
+            # Use Georgia for the dialog's prominent book title.
             ttk.Label(
-                body, text=book["title"], font=("TkDefaultFont", 13, "bold"),
+                body, text=book["title"], font=("Georgia", 13, "bold"),
                 wraplength=400,
             ).pack(anchor="w")
             # Display the author's name below the title.
@@ -64,11 +67,12 @@ class BookWindow(tk.Toplevel):
         ttk.Button(actions, text="Cancel", command=self.destroy).pack(
             side="left", padx=(0, 6)
         )
-        # Label and bind the  action differently in add and edit modes.
+        # Use the shared green primary style for saving in either mode.
         self.save_button = ttk.Button(
             actions,
             text="Save changes" if book else "Add to collection",
             command=self.save,
+            style="Primary.TButton",
         )
         self.save_button.pack(side="left")
 
@@ -95,10 +99,13 @@ class BookWindow(tk.Toplevel):
         # Allow Enter to run the catalog search.
         self.catalog_entry.bind("<Return>", self.search_catalog)
 
-        # Run catalog search when the button is pressed.
-        ttk.Button(search_row, text="Search", command=self.search_catalog).pack(
-            side="right"
-        )
+        # Run catalog search with a forest-green primary action button.
+        ttk.Button(
+            search_row,
+            text="Search",
+            command=self.search_catalog,
+            style="Primary.TButton",
+        ).pack(side="right")
 
         # Limit catalog results to the fields for selection.
         columns = (("title", "Title", 240), ("author", "Author", 180))
