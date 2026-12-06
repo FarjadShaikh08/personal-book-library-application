@@ -163,6 +163,7 @@ def sorting(books, field, descending):
         else:
             sortedBook = sorted(books, key=online_rating_num)
 
+
 #################################################################
     elif field == "rating":
         sortedBook = sorted(books, key=SortRating, reverse = descending)
